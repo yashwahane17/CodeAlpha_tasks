@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexus — Social Platform</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌐</text></svg>">
+</head>
+<body>
+
+<!-- ===== AUTH SCREEN ===== -->
+<div id="auth-screen">
+  <div class="auth-container">
+    <div class="auth-brand">
+      <div class="logo">🌐</div>
+      <h1>Nexus<span>.</span></h1>
+      <p style="color:var(--text-muted);font-size:14px;margin-top:6px">Connect with the world</p>
+    </div>
+
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="login">Sign in</button>
+        <button class="auth-tab" data-tab="register">Create account</button>
+      </div>
+
+      <!-- Login Form -->
+      <div id="login-form" class="auth-form">
+        <div id="login-error" class="error-msg hidden"></div>
+        <div class="form-group">
+          <label>Username or Email</label>
+          <input type="text" id="login-username" placeholder="Enter your username or email" autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="login-password" placeholder="Enter your password" autocomplete="current-password">
+        </div>
+        <button class="btn btn-primary" id="login-btn" style="margin-top:8px">Sign in</button>
+      </div>
+
+      <!-- Register Form -->
+      <div id="register-form" class="auth-form hidden">
+        <div id="register-error" class="error-msg hidden"></div>
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="register-name" placeholder="Your display name" maxlength="60">
+        </div>
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" id="register-username" placeholder="Choose a username" maxlength="30" autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="register-email" placeholder="your@email.com" autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="register-password" placeholder="At least 6 characters" autocomplete="new-password">
+        </div>
+        <button class="btn btn-primary" id="register-btn" style="margin-top:8px">Create account</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== APP SCREEN ===== -->
+<div id="app-screen">
+  <div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="sidebar-logo">🌐</div>
+        <h2>Nexus</h2>
+      </div>
+
+      <button class="nav-item active" data-page="feed">
+        <span class="nav-icon">🏠</span>
+        <span>Feed</span>
+      </button>
+      <button class="nav-item" data-page="explore">
+        <span class="nav-icon">🔭</span>
+        <span>Explore</span>
+      </button>
+      <button class="nav-item" data-page="profile">
+        <span class="nav-icon">👤</span>
+        <span>Profile</span>
+      </button>
+
+      <hr class="divider" style="margin-top:auto">
+      <button class="nav-item" id="logout-btn" style="color:var(--danger)">
+        <span class="nav-icon">🚪</span>
+        <span>Sign out</span>
+      </button>
+
+      <div class="sidebar-user" id="sidebar-user">
+        <span class="sidebar-avatar"></span>
+        <div class="sidebar-user-info">
+          <div class="name">—</div>
+          <div class="handle">@—</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <!-- FEED PAGE -->
+      <div id="feed-page" class="page active">
+        <div class="page-header">
+          <h3>🏠 Your Feed</h3>
+        </div>
+
+        <!-- Compose -->
+        <div class="compose-box">
+          <div id="compose-avatar" style="flex-shrink:0"></div>
+          <div class="compose-input-area">
+            <textarea
+              class="compose-input"
+              id="compose-content"
+              placeholder="What's on your mind?"
+              maxlength="500"
+              rows="2"
+            ></textarea>
+            <div class="compose-footer">
+              <span class="char-count" id="char-count">0/500</span>
+              <button class="btn btn-primary btn-sm" id="post-btn">Post</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="feed-posts"></div>
+        <div style="text-align:center;padding:20px">
+          <button class="btn btn-secondary btn-sm hidden" id="load-more-feed">Load more</button>
+        </div>
+      </div>
+
+      <!-- EXPLORE PAGE -->
+      <div id="explore-page" class="page">
+        <div class="page-header">
+          <h3>🔭 Explore</h3>
+        </div>
+        <div id="explore-posts"></div>
+        <div style="text-align:center;padding:20px">
+          <button class="btn btn-secondary btn-sm hidden" id="load-more-explore">Load more</button>
+        </div>
+      </div>
+
+      <!-- PROFILE PAGE -->
+      <div id="profile-page" class="page">
+        <div class="page-header">
+          <h3>👤 Profile</h3>
+        </div>
+        <div id="profile-content"></div>
+      </div>
+
+    </main>
+
+    <!-- RIGHT PANEL -->
+    <aside class="right-panel">
+      <div class="panel-section">
+        <h4>Search people</h4>
+        <div class="search-input-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" class="search-input" id="search-input" placeholder="Search by name or username">
+        </div>
+        <div id="search-results"></div>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- MOBILE NAV -->
+  <nav class="mobile-nav">
+    <button class="mobile-nav-item active" data-page="feed">
+      <span class="nav-icon">🏠</span>
+      <span>Feed</span>
+    </button>
+    <button class="mobile-nav-item" data-page="explore">
+      <span class="nav-icon">🔭</span>
+      <span>Explore</span>
+    </button>
+    <button class="mobile-nav-item" data-page="profile">
+      <span class="nav-icon">👤</span>
+      <span>Profile</span>
+    </button>
+  </nav>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay hidden" id="modal-overlay">
+  <div class="modal">
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- SCRIPTS -->
+<script src="js/utils.js"></script>
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+
+<script>
+  // Set compose avatar after app loads
+  document.addEventListener('DOMContentLoaded', () => {
+    const checkUser = setInterval(() => {
+      if (window.App && window.App.currentUser) {
+        const el = document.getElementById('compose-avatar');
+        if (el) el.innerHTML = renderAvatar(window.App.currentUser, 'avatar-sm');
+        clearInterval(checkUser);
+      }
+    }, 100);
+  });
+</script>
+
+</body>
+</html>
